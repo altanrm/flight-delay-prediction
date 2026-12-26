@@ -198,6 +198,10 @@ The US Bureau of Transportation Statistics publishes on-time data for every dome
 - Things I'd like to add: validation over several time periods, automatic retraining when drift is detected, and running it on a cloud service such as AWS App Runner or ECS.
 
 
+## About this project
+
+This is my personal project. It predicts whether a flight will leave more than 15 minutes late. I worked on it together with Claude (Anthropic's AI assistant): I got ideas and support from it throughout the process, including writing the code and the tests. When the project was finished, I tested it both manually and with Claude.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
