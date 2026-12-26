@@ -1,0 +1,140 @@
+{
+  "periods": {
+    "train": "2024-01-01 to 2025-03-12 (59,998 flights)",
+    "validation": "2025-03-12 to 2025-06-30 (15,002 flights)",
+    "test": "2025-06-30 to 2025-12-31 (25,000 flights)"
+  },
+  "validation": {
+    "Baseline (average rate)": {
+      "roc_auc": 0.5,
+      "average_precision": 0.22610318624183443,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.7738968137581655,
+      "threshold": 0.5,
+      "flights": 15002,
+      "delay_rate": 0.22610318624183443,
+      "mean_predicted": 0.24415813860462018
+    },
+    "Logistic regression": {
+      "roc_auc": 0.7499400981993402,
+      "average_precision": 0.5256347264754302,
+      "precision": 0.6825657894736842,
+      "recall": 0.2446933962264151,
+      "f1": 0.3602430555555556,
+      "accuracy": 0.8034928676176509,
+      "threshold": 0.5,
+      "flights": 15002,
+      "delay_rate": 0.22610318624183443,
+      "mean_predicted": 0.22016666230746113
+    },
+    "Random forest": {
+      "roc_auc": 0.7433629617441047,
+      "average_precision": 0.5156948769244291,
+      "precision": 0.7131147540983607,
+      "recall": 0.20518867924528303,
+      "f1": 0.31868131868131866,
+      "accuracy": 0.8016264498066924,
+      "threshold": 0.5,
+      "flights": 15002,
+      "delay_rate": 0.22610318624183443,
+      "mean_predicted": 0.22664356394140883
+    },
+    "Gradient boosting": {
+      "roc_auc": 0.7453593244681715,
+      "average_precision": 0.5175166856795533,
+      "precision": 0.6726844583987441,
+      "recall": 0.25265330188679247,
+      "f1": 0.3673381911701672,
+      "accuracy": 0.8032262365017998,
+      "threshold": 0.5,
+      "flights": 15002,
+      "delay_rate": 0.22610318624183443,
+      "mean_predicted": 0.22287564363780452
+    }
+  },
+  "best_model": "Logistic regression",
+  "threshold": 0.21,
+  "test": {
+    "roc_auc": 0.7539051422498663,
+    "average_precision": 0.5647332370773784,
+    "precision": 0.4073653896500567,
+    "recall": 0.7298311444652908,
+    "f1": 0.5228787454494539,
+    "accuracy": 0.65924,
+    "threshold": 0.21,
+    "flights": 25000,
+    "delay_rate": 0.25584,
+    "mean_predicted": 0.2536899961368937
+  },
+  "baseline_test": {
+    "roc_auc": 0.5,
+    "average_precision": 0.25584,
+    "precision": 0.25584,
+    "recall": 1.0,
+    "f1": 0.4074404382723914,
+    "accuracy": 0.25584,
+    "threshold": 0.05,
+    "flights": 25000,
+    "delay_rate": 0.25584,
+    "mean_predicted": 0.24054666666666663
+  },
+  "confusion_matrix": [
+    [
+      11813,
+      6791
+    ],
+    [
+      1728,
+      4668
+    ]
+  ],
+  "feature_importance": [
+    {
+      "feature": "previous_leg_delay_min",
+      "mean": 0.0991,
+      "std": 0.0022
+    },
+    {
+      "feature": "scheduled_departure",
+      "mean": 0.0458,
+      "std": 0.0014
+    },
+    {
+      "feature": "weather_severity",
+      "mean": 0.0312,
+      "std": 0.0008
+    },
+    {
+      "feature": "origin_hourly_departures",
+      "mean": 0.0108,
+      "std": 0.0012
+    },
+    {
+      "feature": "airline",
+      "mean": 0.0076,
+      "std": 0.0003
+    },
+    {
+      "feature": "aircraft_type",
+      "mean": 0.001,
+      "std": 0.0002
+    },
+    {
+      "feature": "origin",
+      "mean": 0.0007,
+      "std": 0.0002
+    },
+    {
+      "feature": "destination",
+      "mean": 0.0001,
+      "std": 0.0002
+    },
+    {
+      "feature": "distance_km",
+      "mean": -0.0001,
+      "std": 0.0002
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Generated data and trained models (recreate with the commands in README.md)
+data/*.csv
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

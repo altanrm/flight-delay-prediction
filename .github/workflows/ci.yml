@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest -q
+      - name: End-to-end run (generate data, train, predict)
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python -m flight_delay.data --rows 20000 --out data/flights.csv
+          python -m flight_delay.train --data data/flights.csv --quick
+          python -m flight_delay.predict --departure "2025-12-19 19:45" --origin IST --destination LHR --previous-delay 35 --weather 0.6
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (trains the model)
+        run: docker build -t flight-delay-api .
+      - name: Smoke test the API
+        run: |
+          docker run -d -p 8000:8000 --name api flight-delay-api
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf -X POST localhost:8000/predict -H "Content-Type: application/json" \
+            -d '{"scheduled_departure": "2025-12-19T19:45:00", "origin": "IST", "destination": "LHR"}' | grep -q probability
+      - name: Container logs
+        if: failure()
+        run: docker logs api || true
